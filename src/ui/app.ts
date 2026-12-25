@@ -7,11 +7,20 @@ import { icon } from './icons';
 import { sceneSVG, creatureSVG, travellerSVG } from './art';
 import { sfx } from './sfx';
 
-const SAVE = 'the-bai-di-san/save-v1';
+const XEM = new URLSearchParams(location.search).get('xem');
+const SAVE = XEM ? 'the-bai-di-san/xem' : 'the-bai-di-san/save-v1';
 const TIPS = 'the-bai-di-san/tips-v2';
 const CALM = 'the-bai-di-san/calm';
 
 let S: GameState = load();
+// ?xem=cong | ?xem=sup: dựng nhanh một tình huống để xem (bản lưu riêng, không đè chuyến thật)
+if (XEM && (!S.run || new URLSearchParams(location.search).has('moi'))) {
+  S = step(newGame(7), { t: 'startRun', seed: 2024 });
+  const r = S.run!;
+  if (XEM === 'cong') { r.loc = { zone: 'dai_quan_sat', stop: 2 }; r.stops['dai_quan_sat:2'] = r.stops['dai_quan_sat:2'] || r.stops['quang_truong:0']; r.backpack.push({ uid: 900, def: 'nanh_thu', uses: 1 }, { uid: 901, def: 'cua_sat', uses: 0 }, { uid: 902, def: 'keo', uses: 0 }); S = step(S, { t: 'signal' }); }
+  if (XEM === 'sup') { r.stability = 12; r.closuresDone = 3; r.closed = ['cho_cu', 'nha_kinh', 'thu_vien']; r.gateOff = 'ga_tau'; r.hunter = { active: true, distance: 2, defeated: false, weak: 'bong' }; r.backpack.push({ uid: 900, def: 'nanh_thu', uses: 2 }, { uid: 901, def: 'tim_rung', uses: 0 }, { uid: 902, def: 'vong_re', uses: 1 }); }
+  save();
+}
 const ui = {
   title: S.screen === 'run', tab: 'prep' as 'prep' | 'kho' | 'bst' | 'sotay' | 'truyen', map: false, log: false, journal: false,
   merge: null as null | { main?: number; sub?: number }, burn: [] as number[], burnMode: false, keep: [] as number[],
@@ -344,7 +353,7 @@ function handHTML(): string {
   return `<div class="cards hand">${ps.map(p => {
     const sealReady = !!p.def.fx.blank && p.ok;
     const resting = p.why === 'Đang nghỉ';
-    return cardHTML(p.def, p.inst || null, { off: !p.ok, glow: sealReady, why: p.ok ? '' : resting ? '' : (p.def.fx.blank ? '' : p.why), note: resting ? `${icon('refresh', 13)} nghỉ` : '', acts: `<button class="small primary" ${p.ok ? A({ t: 'play', id: p.id }) : 'disabled'} title="Đánh">${icon('end', 15)}</button>` });
+    return cardHTML(p.def, p.inst || null, { off: !p.ok, glow: sealReady, why: p.ok || resting || p.why?.includes('nhịp') || p.def.fx.blank ? '' : p.why, note: resting ? `${icon('refresh', 13)} nghỉ` : '', acts: `<button class="small primary" ${p.ok ? A({ t: 'play', id: p.id }) : 'disabled'} title="Đánh">${icon('end', 15)}</button>` });
   }).join('')}</div>${c ? '' : ''}`;
 }
 function statusChips(c: NonNullable<Run['combat']>): string {
