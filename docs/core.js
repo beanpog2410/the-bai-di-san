@@ -37,6 +37,7 @@ tre:{n:'Đứa trẻ sương',hp:10,weak:'suong',pat:[['h',0],['h',0],['h',0],['
 san:{n:'Kẻ săn đuổi',hp:40,weak:'?',pat:[['a',7],['w',0],['a',12]],cut:6,d:'Bám theo bạn khi giấc mơ rạn nứt.'},
 song:{n:'Giấc mơ trào tới',hp:1,weak:'',pat:[['a',5]],d:'Giữ vị trí cho tới khi cổng mở.'}};
 const MUT={hoi:'Hồi 2 máu mỗi lượt',doi:'Điểm yếu đã đổi',nhanh:'Đánh trước'};
+const GSTORY={3:['Bên kia cổng, có ai đó đọc to một danh sách: tên người, tên phố, tên những con vật. Giọng đọc dừng lại ở tên bạn.','Trên ống kính thiên văn có dòng mực: “Đêm nay đóng thêm hai khu. Phải giữ cho nó ngủ.”','Người canh đài không giam giấc mơ. Họ ru nó ngủ từng khu một, để thành phố khỏi tỉnh dậy và quên hết.'],4:['Cổng Tây mở ra mùi sắt gỉ và tiếng còi tàu. Có người vẫy tay trên sân ga, nhưng bạn không nhìn rõ mặt.','Trong túi áo bạn có một vé tàu. Ga đi là thành phố này. Ga đến bị gạch đi, rồi viết lại bằng nét chữ của bạn.','Người trên sân ga gọi bạn bằng một cái tên khác. Lần này, bạn quay lại.']};
 const STORY=['Trên bìa sách là tên một người. Bạn chắc mình từng đọc to cái tên ấy cho ai đó nghe.','Bức ảnh chụp quảng trường đông người. Không ai trong ảnh có bóng.','“Chúng tôi không nhốt chúng lại. Chúng tôi cất chúng đi, để còn có người nhớ.”','Một vé tàu khứ hồi. Ngày về để trống.','Ai đó đã vẽ bạn, áo đỏ, đứng trước cổng. Nét mực đã rất cũ.'];
 // ---- tiện ích
 function rnd(S){let t=S.rng=(S.rng+0x6D2B79F5)|0;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}
@@ -221,6 +222,6 @@ function botStep(S,o){o=o||{stop:45,hp:9};if(S.phase==='fight')return botFight(S
  if(S.items.length&&S.free>0&&!(S.foe&&S.foe.k==='gac'&&S.hp<15)&&!(S.foe&&S.foe.k==='cho'&&S.hp<11)){const x=[...S.items].sort((a,b)=>(CARDS[b.k].r%3)-(CARDS[a.k].r%3))[0];if(S.bag.length>=6){const w=[...S.bag].filter(y=>y.k!=='trong'&&y.k!=='hoso').sort((a,b)=>val(a)-val(b))[0];if(w&&val(w)<val(x)&&S.items.length<6){drop(S,w.id)}else{S.free=0}return}if(CARDS[x.k].t==='tb'&&!S.eq){if(take(S,x.id)&&S.phase==='explore')wear(S,x.id);return}take(S,x.id);return}
  if(!home&&S.searched<1&&S.stab>55&&!S.foe&&rnd(S)<.5)return void search(S);
  let r=S.routes.map((x,i)=>[x,i]);let pickR;if(home)pickR=r.filter(([x])=>!x.deep).sort((a,b)=>gateDist(S,a[0].to)-gateDist(S,b[0].to))[0];if(!pickR)pickR=r[Math.floor(rnd(S)*r.length)];if(!pickR){giveUp(S);S.stuck=1;return}move(S,pickR[1])}
-root.CORE={TYPE,RAR,PROP,PDESC,CARDS,BASIC,LOOT,ZONES,FOES,MUT,STORY,EVENTS,newRun,move,take,look,search,drop,wear,unwear,merge,mergeOk,hide,trade,choose,useOut,play,playable,endTurn,flee,fightNow,signal,burn,scavenge,gateEnd,giveUp,clone,botStep,val,uses,props,band,gates,gateDist,incoming,sealAt,canSeal,cost,intentAt,gateFree};
+root.CORE={TYPE,RAR,PROP,PDESC,CARDS,BASIC,LOOT,ZONES,FOES,MUT,STORY,GSTORY,EVENTS,newRun,move,take,look,search,drop,wear,unwear,merge,mergeOk,hide,trade,choose,useOut,play,playable,endTurn,flee,fightNow,signal,burn,scavenge,gateEnd,giveUp,clone,botStep,val,uses,props,band,gates,gateDist,incoming,sealAt,canSeal,cost,intentAt,gateFree};
 })(typeof globalThis!=='undefined'?globalThis:this);
 if(typeof module!=='undefined')module.exports=globalThis.CORE;
