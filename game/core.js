@@ -105,8 +105,9 @@ function makeRoutes(S){
 function moveCost(S,r){if(!r.deep)return 3;if(S.eq&&S.eq.k==='tsuong')return 3;const s=[5,8,8][Math.min(2,S.deep)];return S.zone===4?s*2:s}
 function wearEq(S){if(!S.eq)return;S.eq.u--;fx(S,'crack',{id:S.eq.id});if(S.eq.u<=0){say(S,CARDS[S.eq.k].n+' đã vỡ.');S.eq=null}}
 // ---- khám phá
-function move(S,i){const r=S.routes[i];if(!r||S.phase!=='explore')return false;S.turns++;shift(S,-moveCost(S,r));
+function move(S,i){const r=S.routes[i];if(!r||S.phase!=='explore')return false;S.turns++;const pay=moveCost(S,r);
  if(r.deep)S.deep++;else{S.deep=0;if(S.eq&&/^ts|^tray/.test(S.eq.k))wearEq(S);S.zone=r.to;if(!S.seen.includes(r.to))S.seen.push(r.to)}
+ shift(S,-pay); // trừ ổn định sau khi đã sang khu mới, để khu đang tới không chìm
  if(S.hunter)S.hunter.d--;fx(S,'move',{});arrive(S,r);checkMission(S);return true}
 function checkMission(S){if(S.mission==='khaosat'&&!S.mdone&&S.seen.length>=4){S.mdone=true;say(S,'Đã khảo sát đủ 3 khu.','good')}}
 function disturb(S){ // trả về true nếu thành trận
@@ -132,7 +133,7 @@ function trade(S,id){if(S.zone!==6||S.traded||S.phase!=='explore')return false;c
 function choose(S,i){const e=S.ev;if(!e||S.phase!=='event')return false;S.phase='explore';S.ev=null;
  const give=(k)=>{const x=mk(S,k);if(S.bag.length<6)S.bag.push(x);else S.items.push(x)};const rare=()=>pick(S,LOOT.filter(k=>CARDS[k].r===1));
  if(e.k==='doi'){give(e.a[i]);return true}
- if(e.k==='tre'&&i===0){const x=[...S.bag].sort((a,b)=>val(b)-val(a))[0];S.bag=S.bag.filter(y=>y!==x);const d=reach(S,S.zone),g=gates(S).filter(g=>g!==S.zone).sort((a,b)=>(d[a]??9)-(d[b]??9))[0]??S.zone;S.zone=g;if(!S.seen.includes(g))S.seen.push(g);S.deep=0;checkMission(S);say(S,'Nó cười, và bạn đã đứng trước cổng.');arrive(S,{to:g,safe:1})}
+ if(e.k==='tre'&&i===0){const x=[...S.bag].sort((a,b)=>val(b)-val(a))[0];S.bag=S.bag.filter(y=>y!==x);const d=reach(S,S.zone),g=gates(S).filter(g=>g!==S.zone&&d[g]!=null).sort((a,b)=>(d[a]??9)-(d[b]??9))[0]??S.zone;S.zone=g;if(!S.seen.includes(g))S.seen.push(g);S.deep=0;checkMission(S);say(S,'Nó cười, và bạn đã đứng trước cổng.');arrive(S,{to:g,safe:1})}
  if(e.k==='guong'&&i===0){S.hp=Math.max(1,S.hp-3);fx(S,'hurt',{n:3});give(rare())}
  if(e.k==='tau'&&i===0){const o=ZONES.map((_,z)=>z).filter(z=>z!==S.zone&&!S.closed.includes(z)&&reach(S,z)[gates(S)[0]]!=null);if(o.length){S.zone=pick(S,o);if(!S.seen.includes(S.zone))S.seen.push(S.zone);S.deep=0;checkMission(S);arrive(S,{to:S.zone,safe:1})}}
  if(e.k==='tu'){if(i===0){S.items.push(mk(S,rare()),mk(S,rare()));S.items=S.items.slice(-5);S.free=(S.free||0)+1;shift(S,-12)}else shift(S,4)}
@@ -140,7 +141,7 @@ function choose(S,i){const e=S.ev;if(!e||S.phase!=='event')return false;S.phase=
  return true}
 function useOut(S,id,arg){const x=S.bag.find(y=>y.id===id);if(!x||S.phase!=='explore')return false;const rm=()=>{S.bag=S.bag.filter(y=>y!==x);S.stat.used++;fx(S,'break',{id})};
  if(x.k==='reu'){if(S.hp>=S.max)return false;rm();heal(S,5)}else if(x.k==='keo'){rm();heal(S,3);shift(S,3)}else if(x.k==='chuong'){rm();shift(S,6)}
- else if(x.k==='loi'){const z=arg;if(z==null||z===S.zone||S.closed.includes(z))return false;rm();S.zone=z;if(!S.seen.includes(z))S.seen.push(z);S.deep=0;checkMission(S);arrive(S,{to:z})}
+ else if(x.k==='loi'){const z=arg;if(z==null||z===S.zone||S.closed.includes(z)||!gates(S).some(g=>reach(S,z)[g]!=null))return false;rm();S.zone=z;if(!S.seen.includes(z))S.seen.push(z);S.deep=0;checkMission(S);arrive(S,{to:z})}
  else if(x.k==='phao'){rm();finish(S,'phao')}else return false;return true}
 // ---- chiến đấu
 function startFight(S,k,amb){const F=FOES[k],b=band(S);let hp=k==='san'?(S.hunter?S.hunter.hp:F.hp):F.hp;const f={k,hp,max:F.hp,i:0,turn:1,beats:2,item:0,rest:[],usedB:[],block:0,focus:0,dbl:0,ink:0,red:0,skip:0,dodge:0,an:null,crack:0,did:0,hidden:0,cut:0,quiet:0,hurt:0,first:1,cs:0,peek:0,mut:[],weak:F.weak==='?'?S.wk:F.weak,drop:null,late:0};
