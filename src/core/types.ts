@@ -8,6 +8,13 @@ export interface Profile {
   collection: Record<string, { intact: boolean }>;
   story: string[];
   runs: number; escapes: number; flares: number; deaths: number; quits: number;
+  knowledge: Knowledge;
+}
+/** Những gì người chơi đã học được qua các chuyến (giữ cả khi gục). */
+export interface Knowledge {
+  creatures: Record<string, { seen: number; fought: number; weak: boolean; hp: boolean; pattern: boolean; sealed: boolean }>;
+  signs: Record<string, Record<string, number>>;
+  zones: string[];
 }
 
 export interface Creature { def: string; ambush: boolean; stacks: number }
@@ -33,7 +40,7 @@ export interface Path { to: Loc; label: string; compass: boolean; rareHint: bool
 
 export interface Enemy {
   def: string; name: string; hp: number; maxHp: number; weak: Prop; idx: number; crack: boolean; interrupted: boolean;
-  mutations: string[]; turnsAlive: number; holding: string | null; stacks: number; weaker: number;
+  mutations: string[]; turnsAlive: number; holding: string | null; stacks: number; weaker: number; weakKnown: boolean;
 }
 
 export interface Combat {
@@ -75,7 +82,7 @@ export interface Run {
   closuresDone: number;
   gateOff: string | null;
   collapsed: boolean;
-  hunter: { active: boolean; distance: number; defeated: boolean; weak: Prop };
+  hunter: { active: boolean; distance: number; defeated: boolean; weak: Prop; weakKnown?: boolean };
   follower: { stacks: number; countdown: number } | null;
   quest: string;
   visitedZones: string[];

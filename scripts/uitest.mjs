@@ -25,7 +25,7 @@ for (let k = 0; k < runs; k++) {
     if (!btn && a.t === 'merge') { doc.querySelector('[data-u="merge"]')?.click(); doc.querySelector(`[data-u="mMain"][data-v='${a.main}']`)?.click(); doc.querySelector(`[data-u="mSub"][data-v='${a.sub}']`)?.click(); btn = [...doc.querySelectorAll('[data-a]')].find(b => b.getAttribute('data-a') === want); }
     if (!btn && a.t === 'gateBurn') { doc.querySelector('[data-u="burnMode"]')?.click(); for (const u of a.uids) doc.querySelector(`[data-u="burn"][data-v='${u}']`)?.click(); btn = [...doc.querySelectorAll('[data-a]')].find(b => b.getAttribute('data-a') === want); }
     if (!btn && a.t === 'event' && a.uid !== undefined) { doc.querySelector(`[data-u="eventSel"][data-v='${a.i}']`)?.click(); btn = [...doc.querySelectorAll('[data-a]')].find(b => b.getAttribute('data-a') === want); }
-    if (!btn) { const key = a.t; missing[key] = (missing[key] || 0) + 1; w.__game.act(a); continue; }
+    if (!btn) { const key = a.t; missing[key] = (missing[key] || 0) + 1; if (process.env.V) console.log('missing', want, S.run?.stops?.[S.run.loc.zone+':'+S.run.loc.stop]?.event); w.__game.act(a); continue; }
     btn.click(); clicks++;
     const t = doc.querySelector('.toast'); if (t) { errors++; if (errors < 6) console.log('toast:', t.textContent, want); }
   }

@@ -1,7 +1,7 @@
 // Lõi luật: nhận trạng thái + hành động, trả về trạng thái mới. Không gọi thời gian thực, không hoạt ảnh.
 import { CFG, CARDS, BASIC, ZONES, ZONE_IDS, ENEMIES, EVENTS, QUESTS, ROUTES, PROPS, PROP_NAME, FOUND_IDS, cardDef, type Prop, type CardDef, type Rarity, type Fx } from './data';
 import { rand, randInt, pick, weighted, shuffle } from './rng';
-import type { GameState, Run, CardInst, StopState, Loc, Path, Combat, Enemy, Action, Result, Gate, Profile, Sign } from './types';
+import type { Knowledge, GameState, Run, CardInst, StopState, Loc, Path, Combat, Enemy, Action, Result, Gate, Profile, Sign } from './types';
 
 // ---------- tiện ích ----------
 export const key = (l: Loc) => `${l.zone}:${l.stop}`;
@@ -19,7 +19,19 @@ function newCard(s: GameState, def: string): CardInst { return { uid: ++s.uid, d
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x));
 
 export function newProfile(): Profile {
-  return { materials: CFG.startMaterials, storage: [], collection: {}, story: [], runs: 0, escapes: 0, flares: 0, deaths: 0, quits: 0 };
+  return { materials: CFG.startMaterials, storage: [], collection: {}, story: [], runs: 0, escapes: 0, flares: 0, deaths: 0, quits: 0, knowledge: newKnowledge() };
+}
+export function newKnowledge(): Knowledge { return { creatures: {}, signs: {}, zones: [] }; }
+/** Ghi nhớ của người chơi về một sinh vật. */
+export function know(s: GameState, def: string) {
+  const k = s.profile.knowledge || (s.profile.knowledge = newKnowledge());
+  return k.creatures[def] || (k.creatures[def] = { seen: 0, fought: 0, weak: false, hp: false, pattern: false, sealed: false });
+}
+/** Bản lưu cũ chưa có phần kiến thức thì thêm vào. */
+export function migrate(s: GameState): GameState {
+  if (!s.profile.knowledge) s.profile.knowledge = newKnowledge();
+  if (s.run?.combat?.enemy && s.run.combat.enemy.weakKnown === undefined) s.run.combat.enemy.weakKnown = false;
+  return s;
 }
 export function newGame(seed = 12345): GameState {
   return { v: 1, rng: seed >>> 0, uid: 0, screen: 'home', profile: newProfile(), homeQuest: 'khao_sat', homeBring: null, run: null, result: null, summary: null, log: [] };
@@ -306,6 +318,12 @@ function enterStop(s: GameState, to: Loc, opts: { flee?: boolean; teleport?: boo
   r.loc = { ...to }; r.moves++;
   if (!r.visitedZones.includes(to.zone)) r.visitedZones.push(to.zone);
   const st = ensureStop(s, to); const firstVisit = !st.visited; st.visited = true;
+  const kn = s.profile.knowledge;
+  if (kn) {
+    if (!kn.zones.includes(to.zone)) kn.zones.push(to.zone);
+    if (firstVisit && st.sign) { const m = kn.signs[st.sign] || (kn.signs[st.sign] = {}); m[st.content] = (m[st.content] || 0) + 1; }
+    if (st.creature && !st.creature.ambush) know(s, st.creature.def).seen++;
+  }
   r.paths = [];
   msg(r, `Bạn tới ${ZONES[to.zone].name} · ${ZONES[to.zone].stops[to.stop].name}.`);
   changeStab(s, -cost);
@@ -348,7 +366,8 @@ function startCombat(s: GameState, def: string, o: { enemyFirst?: boolean; hunte
   if (muts.includes('doi_yeu')) w = pick(s, PROPS.filter(p => p !== weak));
   const st = stopHere(r);
   const holding = def === 'ke_san' ? rollAnyCard(s, 'hiem').def : rollZoneCard(s, r.loc.zone, CFG.dropRareBonus).def;
-  c.enemy = { def, name: e.name, hp: e.hp, maxHp: e.hp, weak: w, idx: 0, crack: false, interrupted: false, mutations: muts, turnsAlive: 0, holding, stacks: o.stacks || 0, weaker: t === 0 ? CFG.yenWeaker : 0 };
+  c.enemy = { def, name: e.name, hp: e.hp, maxHp: e.hp, weak: w, idx: 0, crack: false, interrupted: false, mutations: muts, turnsAlive: 0, holding, stacks: o.stacks || 0, weaker: t === 0 ? CFG.yenWeaker : 0, weakKnown: def === 'ke_san' ? !!r.hunter.weakKnown : false };
+  { const kk = know(s, def); kk.seen++; kk.fought++; }
   c.hunter = !!o.hunter; c.fromStop = { ...r.loc };
   r.combat = c; r.mode = 'combat'; r.fights++; r.pending = null;
   msg(r, `Trận đấu: ${e.name}${muts.length ? ' (biến dị: ' + muts.map(mutName).join(', ') + ')' : ''}.`);
@@ -508,6 +527,7 @@ function dealDamage(s: GameState, c: Combat, d: CardDef, fx: Fx, propsIn: Prop[]
   for (let i = 0; i < hits; i++) { const x = hidden ? Math.floor(dmg / 2) : dmg; e.hp -= x; total += x; }
   c.dmgTurn += total;
   msg(r, `Gây ${total} sát thương${hidden ? ' (địch ẩn mình, nửa sát thương)' : ''}${weakHit ? ', trúng điểm yếu' : ''}.`);
+  if (weakHit) { e.weakKnown = true; if (e.def === 'ke_san') r.hunter.weakKnown = true; else if (!e.mutations.includes('doi_yeu')) know(s, e.def).weak = true; }
   if (weakHit && !e.crack) { e.crack = true; msg(r, `${e.name} xuất hiện vết rạn: ngưỡng phong ấn lên ${sealThreshold(e)}.`); }
 }
 function endTurn(s: GameState) {
@@ -527,6 +547,7 @@ function endTurn(s: GameState) {
 function finishFight(s: GameState, how: 'kill' | 'seal' | 'fled') {
   const r = s.run!; const c = r.combat!; const e = c.enemy!;
   const st = stopHere(r);
+  { const kk = know(s, e.def); kk.pattern = true; if (how !== 'fled') kk.hp = true; if (how === 'seal') kk.sealed = true; }
   if (how === 'kill') {
     msg(r, `Bạn hạ gục ${e.name}.`);
     if (e.holding) { const card = newCard(s, e.holding); card.free = true; st.items.push(card); msg(r, `Nó để lại ${CARDS[e.holding].name}.`); }
@@ -750,7 +771,7 @@ function applyStop(s: GameState, a: Action) {
     case 'observe': {
       need(!st.observed, 'Đã quan sát'); st.observed = true; changeStab(s, -CFG.cost.observe);
       if (st.creature && st.creature.ambush) {
-        st.creature.ambush = false; msg(r, `Quan sát: ${ENEMIES[st.creature.def].name} đang nấp ở đây.`);
+        st.creature.ambush = false; know(s, st.creature.def).seen++; msg(r, `Quan sát: ${ENEMIES[st.creature.def].name} đang nấp ở đây.`);
         if (ENEMIES[st.creature.def].temper === 'hostile') { const c = st.creature; startCombat(s, c.def, { stacks: c.stacks }); }
       } else msg(r, 'Quan sát: không có mối nguy nào ẩn giấu.');
       return;
