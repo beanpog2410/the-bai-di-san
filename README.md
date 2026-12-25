@@ -15,6 +15,37 @@ Bản demo thô để kiểm chứng luật của game thẻ bài đi săn (chơ
 - Lưu tự động sau mỗi hành động (localStorage), Lưu và thoát, tiếp tục đúng chỗ cũ; tải nhật ký hành động để phát lại lỗi.
 - Mẹo một luật mỗi lúc trong chuyến đầu; tuỳ chọn tắt chuyển động.
 
+## Hình ảnh, âm thanh, cách báo thông tin
+- **Cảnh vẽ bằng code** (`src/ui/art.ts`): nhà, tháp, cây, rễ, nấm, đèn và một dấu ấn riêng cho từng điểm dừng (đài phun nước, tượng cầm ô, máy đo nhịp tim, mái vòm, cổng…). Mỗi điểm dừng là một mục dữ liệu trong `src/data/scenes.json` (vị trí, kích thước, lớp); bảng 12 màu mỗi khu trong `src/data/palettes.json`. Sinh lại bằng `node scripts/genscenes.mjs` (script cũng soát bảng màu).
+- **Xử lý lụa** bằng bộ lọc SVG: mép mực loang, thớ vải, sương giữa 5 lớp. Độ ổn định giảm thì các lớp lệch nhau, màu ngả đỏ, rễ đỏ dần, vật thể trôi lơ lửng.
+- **Bóng dáng tạm** cho lữ khách (áo choàng đỏ, đèn lồng) và 5 sinh vật, chờ họa sĩ.
+- **Màu có nghĩa cố định:** xanh lam xám cho thành phố, vàng nhạt cho thẻ và ký ức, xanh ngọc cho siêu nhiên và cổng, đỏ cho lữ khách và nguy hiểm. Độ hiếm báo bằng hình (● / ◆◆ / ★★★ và kiểu viền), không chỉ bằng màu.
+- **Âm thanh mẫu** tạo bằng Web Audio (`src/ui/sfx.ts`): nhặt, lật thẻ, đánh, bị đánh, chặn, nứt, thẻ vỡ, đốt thẻ, phong ấn, cổng mở, khu đóng, báo nguy; tiếng côn trùng và rễ cây lấn dần khi giấc mơ mất ổn định. Có nút tắt tiếng và nút tắt chuyển động.
+- **Chuyển động:** thẻ bay vào balo, địch rung khi trúng đòn, chớp sáng khi nứt, số sát thương bay lên, vòng cổng nở ra, bùng lửa khi đốt thẻ.
+
+### Ít chữ, chỉ giữ số khi cần quyết định
+Thẻ chỉ còn tên, biểu tượng loại, số nhịp (chấm), độ hiếm, một dòng biểu tượng hiệu ứng và tính chất. Mô tả đầy đủ, giá trị và số lần dùng nằm trong ô **Xem kỹ** (chạm giữ, chuột phải hoặc ⓘ).
+
+Số được giữ lại, và lý do:
+- **Máu của bạn:** quyết định đánh tiếp, hồi máu hay rút.
+- **Đòn địch sắp đánh** (và đòn mạnh sau khi lấy đà): quyết định chặn bao nhiêu. Luật "nguy hiểm được báo trước".
+- **Lượng chặn và giảm đòn đang có:** so với đòn sắp tới.
+- **Số trên thẻ** (sát thương, chặn, hồi máu): chọn lá nào đủ để ngắt đòn hoặc hạ địch.
+- **Đợt tấn công khi giữ cổng.**
+- **Nguyên liệu và phí sửa ở nhà:** quyết định sửa hay tháo.
+
+Chuyển sang hình, không còn số: độ ổn định (thanh màu, cảnh lệch và đỏ dần), chi phí ổn định của mỗi việc (1 đến 3 giọt đỏ), khoảng cách tới cổng và Kẻ săn đuổi (chấm), lượt chờ cổng (chấm), máu địch (thanh, vạch xanh là ngưỡng phong ấn), ngắt đòn (thanh ngắt đầy dần), giá trị thẻ khi đốt (lá càng sáng càng cháy mạnh, thanh đốt chia ô), độ mòn (viền nứt, màu phai).
+
+### Thông tin học dần qua nhiều chuyến
+- **Sổ tay lữ khách** (ở nhà và trong chuyến): sinh vật hiện "???" cho tới khi gặp; máu và cách đánh ghi lại sau trận đầu; **điểm yếu chỉ hiện sau khi bạn đánh trúng** (Kẻ săn đuổi đổi điểm yếu mỗi chuyến; biến dị đổi điểm yếu thì phải tìm lại trong trận); thẻ phong ấn ghi lại khi phong ấn được.
+- **Dấu hiệu trên lối đi** không nói nghĩa. Sổ tay đếm những gì bạn gặp sau mỗi dấu hiệu (thẻ quý, mồi nhử, sinh vật, người lạc…), di chuột vào dấu hiệu cũng thấy.
+- **Điểm riêng của từng khu** chỉ ghi vào sổ khi bạn đã tới khu đó.
+- **Ký ức trên thẻ** chỉ hiện vài chữ đầu cho tới khi mang được bản nguyên vẹn về nhà.
+- Luôn hiện, không giấu: máu, đòn sắp tới, khoảng cách tới cổng, cảnh báo khu sắp đóng và cổng sắp tắt, biến dị của sinh vật.
+
+### Xem nhanh để kiểm tra
+`?xem=cong&moi=1` mở thẳng tình huống giữ cổng, `?xem=sup&moi=1` mở cảnh lúc giấc mơ sắp sụp. Hai chế độ này dùng bản lưu riêng, không đè lên chuyến thật.
+
 ## Kỹ thuật
 - TypeScript, không framework. `src/core/` là lõi luật thuần: `step(state, action) → state mới`, không gọi thời gian thực hay hoạt ảnh. `src/ui/` chỉ vẽ trạng thái và gửi hành động.
 - Dữ liệu trong `src/data/*.json`: thẻ, sinh vật, khu (bể thẻ, sinh vật, điểm dừng), sự kiện, nhiệm vụ, tuyến ẩn, truyện, `config.json` (mọi con số cân bằng).
@@ -46,12 +77,12 @@ Các con số nằm trong `src/data/config.json`, đổi ở đó là đủ.
 - `scripts/sample.ts`: tái hiện trận mẫu Người gác rỗng trong tài liệu (16 → 9 máu, vết rạn, ngưỡng 12, phong ấn).
 - `scripts/uitest.mjs`: chạy giao diện trong jsdom, bot tìm và bấm đúng nút cho từng hành động.
 
-## Kết quả bot (10.000 ván theo seed, 25/12/2026)
+## Kết quả bot (sau bản hình ảnh: 6.600 ván theo seed, 25/12/2026; bản đầu 10.000 ván cũng 0 kẹt)
 | Bot | Ván | Kẹt / lỗi | Rút qua cổng | Pháo hiệu | Gục | Hoàn thành nhiệm vụ | Điểm dừng trung bình | Trận trung bình |
 |---|---|---|---|---|---|---|---|---|
-| Thận trọng | 3.000 | 0 / 0 | 99,0% | 0,2% | 0,8% | 25,0% | 6,4 | 1,8 |
-| Vừa tham | 3.000 | 0 / 0 | 83,1% | 2,6% | 14,3% | 41,0% | 10,2 | 3,6 |
-| Rất tham | 3.000 | 0 / 0 | 58,2% | 8,1% | 33,7% | 32,5% | 13,1 | 5,0 |
-| Ngẫu nhiên | 1.000 | 0 / 0 | 1,0% | 2,2% | 96,8% | 0,4% | 16,8 | 2,9 |
+| Thận trọng | 2.000 | 0 / 0 | 98,9% | 0,2% | 0,9% | 25,3% | 6,4 | 1,8 |
+| Vừa tham | 2.000 | 0 / 0 | 83,6% | 2,6% | 13,8% | 41,3% | 10,2 | 3,6 |
+| Rất tham | 2.000 | 0 / 0 | 58,5% | 8,8% | 32,8% | 32,2% | 13,1 | 5,0 |
+| Ngẫu nhiên | 600 | 0 / 0 | 0,7% | 3,2% | 96,2% | 0,3% | 17,0 | 2,8 |
 
 Bot chỉ kiểm tra lỗi và cân bằng thô; chỉ người chơi thật cho biết game có vui không.

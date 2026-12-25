@@ -22,7 +22,7 @@ if (XEM && (!S.run || new URLSearchParams(location.search).has('moi'))) {
   save();
 }
 const ui = {
-  title: S.screen === 'run', tab: 'prep' as 'prep' | 'kho' | 'bst' | 'sotay' | 'truyen', map: false, log: false, journal: false,
+  title: S.screen === 'run' && !XEM, tab: 'prep' as 'prep' | 'kho' | 'bst' | 'sotay' | 'truyen', map: false, log: false, journal: false,
   merge: null as null | { main?: number; sub?: number }, burn: [] as number[], burnMode: false, keep: [] as number[],
   eventSel: null as null | number, toast: '' as string, confirmQuit: false,
   detail: null as null | { def: string; uses: number; merged?: string; basic?: boolean },
@@ -251,7 +251,7 @@ function stopView(r: Run): string {
     const guarded = st.guardedUid === c.uid && !!st.creature;
     const sfree = st.searchFree.some(g => g.includes(c.uid));
     const isFree = c.free || sfree || free;
-    let acts = `<button class="small ${guarded ? 'danger' : 'primary'}" ${full ? 'disabled title="Balo đầy"' : A({ t: 'pick', uid: c.uid })}>${icon('hand', 15)}${guarded ? icon('fight', 14) : isFree ? '' : drain(CFG.cost.extraPick)}</button>`;
+    let acts = `<button class="small ${guarded ? 'danger' : 'primary'}" ${full ? 'disabled title="Balo đầy"' : A({ t: 'pick', uid: c.uid })} title="Nhặt">${icon('hand', 15)}${guarded ? icon('fight', 14) : isFree ? '' : drain(CFG.cost.extraPick)}</button>`;
     if (ui.merge) acts += mergeButtons(c);
     left += instHTML(c, { acts, sel: ui.merge?.main === c.uid || ui.merge?.sub === c.uid, note: guarded ? `${icon('hunter', 13)} bị canh` : sfree ? `${icon('search', 13)}` : '' });
   }
@@ -477,7 +477,7 @@ function resultView(): string {
   for (const f of res.storyNew) h += `<h3>${esc(STORY[f].title)}</h3><div class="story">${esc(STORY[f].text)}</div>`;
   if (res.maxKeep > 0) {
     h += `<h2 style="margin-top:12px">Mang về ${pips(ui.keep.length, res.maxKeep, 'keep')}</h2><div class="cards">`;
-    for (const c of res.pool) { const on = ui.keep.includes(c.uid); h += instHTML(c, { sel: on, acts: `<button class="small ${on ? 'sel' : 'primary'}" ${U('keep', c.uid)}>${on ? icon('x', 15) : icon('hand', 15)}</button>`, note: !S.profile.collection[c.def] ? `${icon('rare', 13)} mới` : c.uses === 0 && !S.profile.collection[c.def].intact ? `${icon('rare', 13)} nguyên vẹn` : '' }); }
+    for (const c of res.pool) { const on = ui.keep.includes(c.uid); h += instHTML(c, { sel: on, acts: `<button class="small ${on ? 'sel' : 'primary'}" ${U('keep', c.uid)} title="${on ? 'Bỏ chọn' : 'Mang về'}">${on ? icon('x', 15) : icon('hand', 15)}</button>`, note: !COLLECTIBLE_IDS.includes(c.def) ? '' : !S.profile.collection[c.def] ? `${icon('rare', 13)} mới` : c.uses === 0 && !S.profile.collection[c.def].intact ? `${icon('rare', 13)} nguyên vẹn` : '' }); }
     h += `</div>`;
   }
   return h + `<div class="row" style="margin-top:12px"><button class="primary" ${A({ t: 'keep', uids: ui.keep })}>${icon('end')} Về nhà</button></div></div>`;
