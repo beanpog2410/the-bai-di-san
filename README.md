@@ -4,6 +4,15 @@ Bản demo thô để kiểm chứng luật của game thẻ bài đi săn (chơ
 
 **Chơi thử:** https://beanpog2410.github.io/the-bai-di-san/
 
+## Hai bản trong repo
+
+- **Trang chính: bản "Đi săn ký ức"** (bàn chơi bài trên nền tranh lụa, tranh thẻ, cảnh và sinh vật vẽ tay). Mã nằm trong `game/` (`index.html`, `core.js` là lõi luật, `ui.js` là giao diện, `img/` là tranh). Bản này được sửa giao diện cùng lúc với bản trên Claude; khi giao diện đổi ở đó thì cũng chép sang đây.
+- **Bản v1 (TypeScript):** https://beanpog2410.github.io/the-bai-di-san/docs/v1/ . Mã trong `src/`, kèm bot và test bên dưới.
+
+`npm run build` dựng bản v1 vào `docs/v1/`, chép `game/` sang `docs/`, rồi ghi `index.html` ở gốc (có `<base href="docs/">`) vì Pages phục vụ từ gốc nhánh `main`.
+
+Phần dưới đây mô tả bản v1.
+
 ## Có gì trong demo
 - 5 thẻ cơ bản, 40 thẻ nhặt được (20 thường, 15 hiếm, 4 cực hiếm, thẻ trống), 4 thẻ phong ấn sinh vật, 1 vật phẩm nhiệm vụ.
 - 8 khu, mỗi khu 3 điểm dừng đặt tay, 2 cổng (Đông ở Đài quan sát, Tây ở Ga tàu ngầm), luôn 3 lối với dấu hiệu, la bàn warp, tuyến ẩn.

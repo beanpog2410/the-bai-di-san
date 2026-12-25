@@ -1,7 +1,7 @@
 // Chạy giao diện trong jsdom: bot chọn hành động, test tìm đúng nút trên màn hình rồi bấm.
 import { JSDOM } from 'jsdom';
 import fs from 'fs';
-const js = fs.readFileSync(new URL('../docs/app.js', import.meta.url), 'utf8');
+const js = fs.readFileSync(new URL('../docs/v1/app.js', import.meta.url), 'utf8');
 const runs = Number(process.argv[2] || 20);
 const botMod = await import(new URL('../.sim/bot.mjs', import.meta.url));
 let missing = {}, clicks = 0, errors = 0, screens = new Set();
