@@ -144,3 +144,14 @@ h1 { font-size: 26px; } h2 { font-size: 19px; } h3 { font-size: 16px; }
 body.calm *, body.calm *::before, body.calm *::after { transition: none !important; animation: none !important; }
 body.calm .layer { transform: none !important; }
 @media (prefers-reduced-motion: reduce) { .layer { transform: none !important; } }
+
+/* Gọn hơn để lối đi luôn trong tầm ngón cái */
+.main { align-items: start; }
+.card { width: 132px; min-height: 150px; padding: 7px; }
+.card .top { font-size: 10px; flex-wrap: wrap; gap: 2px; }
+.card .tx { font-size: 12px; }
+.card.ghost { min-height: 64px; font-size: 13px; }
+.paths { position: sticky; bottom: 0; z-index: 5; padding: 8px 0 6px; background: linear-gradient(to top, rgba(28,36,44,.95) 70%, rgba(28,36,44,0)); }
+.path { min-height: 74px; }
+.bottombar { position: sticky; bottom: 0; z-index: 5; padding: 8px 0 6px; background: linear-gradient(to top, rgba(28,36,44,.95) 70%, rgba(28,36,44,0)); }
+@media (max-height: 520px) { .card { min-height: 128px; } .card .tx { font-size: 11.5px; } .path { min-height: 60px; } .hud { padding: 4px 8px; } }

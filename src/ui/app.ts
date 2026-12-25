@@ -49,7 +49,7 @@ function cardHTML(d: CardDef, inst: CardInst | null, opts: { acts?: string; off?
   let text = d.text;
   if (inst?.merged) text += ` <b>+ ${esc(mergeBonusText(inst.merged))}</b>`;
   return `<div class="${cls}" title="${esc(d.mem || '')}">
-    <div class="top"><span>${typeName}${cost ? ' · ' + cost : ''}</span><span title="${RARITY_NAME[d.rarity]}">${basic ? '' : RAR_SYM[d.rarity] + ' ' + RARITY_NAME[d.rarity]}</span></div>
+    <div class="top"><span>${typeName}${cost ? ' · ' + cost : ''}</span><span title="${RARITY_NAME[d.rarity]}">${basic || d.rarity === 'dacbiet' ? '' : RAR_SYM[d.rarity] + ' ' + RARITY_NAME[d.rarity]}</span></div>
     <div class="nm">${esc(d.name)}</div>
     <div class="tx">${text}</div>
     <div class="tags">${props.map(p => `<span class="tag${inst?.merged === p ? ' merged' : ''}">${PROP_NAME[p]}</span>`).join('')}</div>
