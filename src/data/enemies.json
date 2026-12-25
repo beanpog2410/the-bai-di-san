@@ -1,0 +1,7 @@
+{
+  "cho_re": {"name":"Chó rễ cây","temper":"hostile","temperText":"Hung dữ, đánh khi thấy bạn","hp":14,"weak":"bong","pattern":[{"k":"atk","v":5}],"seal":"phong_cho"},
+  "buom": {"name":"Bầy bướm báo tử","temper":"curious","temperText":"Tò mò, bám theo và mạnh dần","hp":16,"weak":"re","pattern":[{"k":"atk","v":2},{"k":"atk","v":4},{"k":"atk","v":6},{"k":"hide"}],"seal":"phong_buom"},
+  "nguoi_gac": {"name":"Người gác rỗng","temper":"guard","temperText":"Chỉ đánh khi bạn lấy đồ nó canh","hp":24,"weak":"sang","pattern":[{"k":"windup"},{"k":"heavy","v":9,"broken":5}],"seal":"phong_gac"},
+  "tre_suong": {"name":"Đứa trẻ sương","temper":"shy","temperText":"Nhút nhát, bỏ trốn sau 3 lượt","hp":10,"weak":"suong","pattern":[{"k":"hide"},{"k":"hide"},{"k":"hide"},{"k":"flee"}],"seal":"phong_tre"},
+  "ke_san": {"name":"Kẻ săn đuổi","temper":"hunter","temperText":"Xuất hiện ở mức Rạn nứt, tiến gần dần","hp":40,"weak":"random","pattern":[{"k":"atk","v":7},{"k":"windup"},{"k":"heavy","v":12,"broken":6}],"seal":null}
+}

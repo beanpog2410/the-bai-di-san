@@ -1,0 +1,30 @@
+{
+  "startHp": 20,
+  "startStability": 100,
+  "backpackSlots": 6,
+  "beatsPerTurn": 2,
+  "interruptDamage": 7,
+  "tiers": [
+    {"id":"yen","name":"Yên","min":70,"rare":0.10,"legendShare":0.0,"event":0.10},
+    {"id":"xao","name":"Xao động","min":40,"rare":0.25,"legendShare":0.10,"event":0.25},
+    {"id":"ran","name":"Rạn nứt","min":15,"rare":0.45,"legendShare":0.20,"event":0.40},
+    {"id":"sup","name":"Sụp đổ","min":0,"rare":0.60,"legendShare":0.30,"event":0.60}
+  ],
+  "cost": {"move":3,"linger":[5,8],"observe":1,"search":[5,8],"extraPick":5,"merge":4,"combatTurn":2,"seal":8},
+  "closures": [60,45,30],
+  "warnAhead": 10,
+  "gateOffAt": 30,
+  "durability": {"thuong":[4,2,1],"hiem":[12,7,3],"cuchiem":[20],"dacbiet":[0]},
+  "flee": {"hp":4},
+  "gate": {"turns":3,"waves":[5,6,7,8,9],"tierBonus":[0,0,1,2],"lootBonus":3,"burnPerTurn":5,"burnMax":2},
+  "hunter": {"startDistance":4,"resetDistance":3},
+  "searchWakeChance": 0.3333,
+  "signChance": 0.25,
+  "signTruth": 0.75,
+  "creatureChance": 0.35,
+  "yenWeaker": 1,
+  "nhaKinhRareBonus": 0.15,
+  "dropRareBonus": 0.2,
+  "startMaterials": 5,
+  "mergeBonus": {"re":{"reduce":3},"sang":{"heal":2},"bong":{"dmg":3},"suong":{"noStab":true}}
+}

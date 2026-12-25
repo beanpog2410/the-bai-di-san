@@ -1,0 +1,4 @@
+{
+  "thu_hoi": {"name":"Thu hồi","title":"Mang hồ sơ từ Nhà kính về","text":"Tìm Hồ sơ nhà kính ở Phòng hồ sơ (Nhà kính) và rút qua cổng khi còn giữ nó. Hồ sơ chiếm 1 ô balo.","reward":10},
+  "khao_sat": {"name":"Khảo sát","title":"Thám hiểm 3 khu khác nhau","text":"Đặt chân tới 3 khu khác Quảng trường rồi rút qua cổng.","reward":8,"target":3}
+}

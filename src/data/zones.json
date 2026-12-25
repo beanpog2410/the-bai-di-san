@@ -1,0 +1,66 @@
+{
+  "quang_truong": {"name":"Quảng trường","x":50,"y":50,"neighbors":["cho_cu","nha_o","thu_vien","benh_vien"],"special":"Điểm dừng đầu tiên luôn an toàn",
+    "pool":["manh_kinh","duoc_tan","gai_leo","cua_sat","guong_vo","keo","chuong_gio","luoi_kinh","ao_reu","an_dom","nanh_thu","the_trong"],
+    "creatures":{"cho_re":2,"buom":1,"tre_suong":1},
+    "stops":[
+      {"name":"Đài phun nước cạn","desc":"Nước đã khô từ lâu, nhưng tiếng nước chảy vẫn còn đâu đó.","safe":true,"items":[2,3]},
+      {"name":"Tượng người cầm ô","desc":"Bức tượng che mưa cho một chiếc ghế trống.","items":[2,3]},
+      {"name":"Ki-ốt báo cũ","desc":"Tờ báo nào cũng in cùng một ngày.","items":[2,3]}
+    ]},
+  "benh_vien": {"name":"Bệnh viện","x":68,"y":74,"neighbors":["quang_truong","dai_quan_sat","nha_o"],"special":"Nhiều thẻ hồi máu; điểm dừng thứ ba chắc chắn có sinh vật",
+    "pool":["reu_chua","keo","an_reu","ao_reu","man_suong","hoi_lanh","buoc_lui","phan_hoa","luoi_suong","an_trang","phao_hieu","tim_rung"],
+    "creatures":{"buom":2,"tre_suong":2,"cho_re":1},
+    "stops":[
+      {"name":"Sảnh chờ phủ nấm","desc":"Nấm phát sáng mọc kín những hàng ghế chờ.","items":[2,3]},
+      {"name":"Phòng hồi sức","desc":"Máy đo nhịp tim vẫn kêu, đều đặn và chậm.","items":[2,3]},
+      {"name":"Khu cách ly","desc":"Cánh cửa mở hé. Có thứ gì đó thở phía trong.","items":[2,3],"creature":true}
+    ]},
+  "thu_vien": {"name":"Thư viện","x":68,"y":26,"neighbors":["quang_truong","dai_quan_sat","nha_kinh"],"special":"Có mảnh truyện; dấu hiệu ở đây luôn nói thật","truthful":true,
+    "pool":["duoc_tan","guong_vo","manh_kinh","an_dom","lo_muc","tia_den","bong_toi","an_mat_troi","khoanh_khac","chuong_gio","loi_warp"],
+    "creatures":{"buom":2,"nguoi_gac":1,"tre_suong":1},
+    "stops":[
+      {"name":"Bàn mượn sách","desc":"Phiếu mượn nào cũng ghi hạn trả là hôm qua.","items":[2,3]},
+      {"name":"Gian sách cấm","desc":"Một cuốn nhật ký nằm mở, mực còn ướt.","items":[2,3],"story":"f1"},
+      {"name":"Mái vòm đọc sách","desc":"Ánh sáng rơi qua vòm kính như mưa.","items":[2,3]}
+    ]},
+  "dai_quan_sat": {"name":"Đài quan sát","x":88,"y":50,"neighbors":["thu_vien","benh_vien"],"special":"Cổng Đông; thấy trước hai khu sẽ đóng tiếp","gate":"dong","foresee":true,
+    "pool":["tia_den","hoi_lanh","chuong_gio","man_suong","guong_vo","loi_warp","an_trang","giay_suong","nanh_thu","phao_hieu"],
+    "creatures":{"buom":2,"tre_suong":2,"nguoi_gac":1},
+    "stops":[
+      {"name":"Cầu thang xoắn","desc":"Bậc nào cũng khắc tên một vì sao.","items":[2,3]},
+      {"name":"Phòng kính viễn vọng","desc":"Kính hướng về một thành phố khác, rất giống nơi này.","items":[2,3]},
+      {"name":"Cổng Đông","desc":"Vòng sáng xanh ngọc lơ lửng giữa trời, chờ được gọi.","items":[1,2],"gateStop":true}
+    ]},
+  "ga_tau": {"name":"Ga tàu ngầm","x":12,"y":50,"neighbors":["cho_cu","nha_o"],"special":"Cổng Tây; nán lại làm giảm độ ổn định gấp đôi","gate":"tay","lingerMult":2,
+    "pool":["dinh_ray","mong_meo","cua_sat","nanh_thu","giay_ray","ao_bong","lo_muc","an_bong_doi","bong_toi","nhat_thuc","phao_hieu"],
+    "creatures":{"nguoi_gac":2,"cho_re":1,"buom":1},
+    "stops":[
+      {"name":"Cửa soát vé","desc":"Rễ cây xuyên qua đường ray, quấn chặt cửa soát vé.","items":[2,3]},
+      {"name":"Sân ga ngập nước","desc":"Bảng giờ tàu chỉ còn một dòng: Về nhà.","items":[2,3]},
+      {"name":"Cổng Tây","desc":"Trong đường hầm, một vòng sáng xanh ngọc đang chậm rãi xoay.","items":[1,2],"gateStop":true}
+    ]},
+  "nha_o": {"name":"Khu nhà ở","x":32,"y":74,"neighbors":["quang_truong","ga_tau","benh_vien","cho_cu"],"special":"Ẩn nấp một lần mỗi chuyến: hồi 2 máu và 5 độ ổn định","hide":true,
+    "pool":["keo","cua_sat","buoc_lui","mong_meo","chuong_gio","reu_chua","giay_suong","an_reu","ao_bong","luoi_suong","the_trong"],
+    "creatures":{"cho_re":2,"tre_suong":2,"buom":1},
+    "stops":[
+      {"name":"Hành lang chung cư","desc":"Đèn hành lang bật tắt theo bước chân không ai.","items":[2,3]},
+      {"name":"Căn hộ tầng bốn","desc":"Bữa cơm dọn sẵn, bốn cái bát, ba cái ghế.","items":[2,3]},
+      {"name":"Sân thượng phơi đồ","desc":"Quần áo trên dây vẫn còn thơm nắng.","items":[2,3]}
+    ]},
+  "cho_cu": {"name":"Chợ cũ","x":32,"y":26,"neighbors":["quang_truong","ga_tau","nha_kinh","nha_o"],"special":"Đổi 1 thẻ lấy 1 trong 2 lá cùng độ hiếm","market":true,
+    "pool":["dinh_ray","manh_kinh","lo_muc","gai_leo","day_leo","luoi_kinh","gang_re","ao_reu","an_vong_nam","loi_warp","the_trong","nhat_thuc"],
+    "creatures":{"cho_re":2,"nguoi_gac":1,"buom":1},
+    "stops":[
+      {"name":"Dãy sạp vải","desc":"Những tấm lụa bay như đang tìm người mặc.","items":[2,3]},
+      {"name":"Sạp đổi đồ","desc":"Bà cụ không mặt mời bạn đổi một ký ức lấy một ký ức.","items":[1,2],"trade":true},
+      {"name":"Hàng cá khô","desc":"Không có cá. Chỉ có những chiếc vảy lấp lánh.","items":[2,3]}
+    ]},
+  "nha_kinh": {"name":"Nhà kính","x":50,"y":10,"neighbors":["cho_cu","thu_vien"],"special":"Dễ ra thẻ hiếm; luôn có sinh vật canh giữ","rareBonus":true,"guarded":true,
+    "pool":["gai_leo","day_leo","reu_chua","re_xuyen","vong_re","gang_re","an_vong_nam","an_reu","tim_rung","khoanh_khac","giay_ray"],
+    "creatures":{"nguoi_gac":3},
+    "stops":[
+      {"name":"Lối vào ngập lá","desc":"Lá rơi không chạm đất, cứ lơ lửng ngang ngực.","items":[2,3]},
+      {"name":"Vườn ươm","desc":"Mỗi chậu cây gắn một tấm thẻ tên người.","items":[2,3]},
+      {"name":"Phòng hồ sơ","desc":"Tủ hồ sơ mọc đầy rễ. Một ngăn kéo khép hờ.","items":[2,3],"questItem":"ho_so"}
+    ]}
+}

@@ -1,0 +1,18 @@
+{
+  "tre_lac": {"kind":"event","title":"Đứa trẻ cầm đèn lồng","text":"Một đứa trẻ xin bạn một lá hiếm. Đổi lại, nó chỉ đường tắt tới cổng gần nhất.",
+    "choices":[{"label":"Cho 1 lá hiếm","ops":[{"op":"loseCard","filter":"hiem"},{"op":"teleportGate"}]},{"label":"Lắc đầu, đi tiếp","ops":[]}]},
+  "nguoi_ban": {"kind":"event","title":"Người bán ký ức","text":"Một người đội nón lá đưa ra xấp thẻ úp. Giá là một chút máu của bạn.",
+    "choices":[{"label":"Đổi 3 máu lấy 1 lá","req":{"hpMin":4,"space":true},"ops":[{"op":"hp","v":-3},{"op":"gainCard","boost":0.2}]},{"label":"Không đổi","ops":[]}]},
+  "den_long": {"kind":"event","title":"Đèn lồng trôi","text":"Một chiếc đèn lồng giấy trôi ngang qua, bấc còn chưa cháy.",
+    "choices":[{"label":"Thắp bằng một lá thẻ","ops":[{"op":"stab","v":8},{"op":"wearLowest"}]},{"label":"Để nó trôi đi","ops":[]}]},
+  "gieng": {"kind":"phenomenon","title":"Giếng nước tĩnh","text":"Mặt nước phản chiếu thành phố, nhưng ở một ngày khác.",
+    "choices":[{"label":"Soi xuống","ops":[{"op":"revealClosures"},{"op":"stab","v":-1}]},{"label":"Uống một ngụm","ops":[{"op":"hp","v":6},{"op":"stab","v":-6}]},{"label":"Bỏ qua","ops":[]}]},
+  "mua_ky_uc": {"kind":"phenomenon","title":"Mưa ký ức","text":"Mưa rơi thành những mẩu giấy nhỏ, mỗi mẩu một câu nói dở.",
+    "choices":[{"label":"Đứng dưới mưa","req":{"space":true},"ops":[{"op":"gainCard","rarity":"thuong"},{"op":"stab","v":-4}]},{"label":"Trú mưa","ops":[]}]},
+  "cot_den": {"kind":"phenomenon","title":"Cột đèn nhấp nháy","text":"Cột đèn bật sáng mỗi khi bạn nghĩ về nhà.",
+    "choices":[{"label":"Tựa vào cột đèn","req":{"hpMin":3},"ops":[{"op":"stab","v":6},{"op":"hp","v":-2}]},{"label":"Đi tiếp","ops":[]}]},
+  "nguoi_lac": {"kind":"lost","title":"Người lạc đường","text":"Một người ngồi co ro, không nhớ mình từ đâu tới. Họ cần chút sức lực để đi tiếp.",
+    "choices":[{"label":"Cho 1 lá Vật","ops":[{"op":"loseCard","filter":"vat"},{"op":"gainCard","rarity":"hiem"}]},{"label":"Cho 4 máu","req":{"hpMin":5,"space":true},"ops":[{"op":"hp","v":-4},{"op":"gainCard","rarity":"hiem"}]},{"label":"Đi tiếp","ops":[]}]},
+  "vet_nut": {"kind":"shortcut","title":"Vết nứt không gian","text":"Không khí gợn như mặt nước. Bên kia là một khu khác, gần cổng hơn.",
+    "choices":[{"label":"Bước vào","ops":[{"op":"stab","v":-3},{"op":"teleportCloser"}]},{"label":"Tránh xa","ops":[]}]}
+}

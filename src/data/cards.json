@@ -1,0 +1,64 @@
+{
+  "basic": [
+    {"id":"chem","name":"Chém","type":"don","text":"Gây 4 sát thương","fx":{"dmg":4}},
+    {"id":"do","name":"Đỡ","type":"the","text":"Chặn 6 sát thương","fx":{"block":6}},
+    {"id":"phan","name":"Phản đòn","type":"the","text":"Chặn 3, gây 2 sát thương","fx":{"block":3,"dmg":2}},
+    {"id":"taptrung","name":"Tập trung","type":"the","text":"Đòn kế tiếp gây thêm 4 sát thương","fx":{"focus":4}},
+    {"id":"socuu","name":"Sơ cứu","type":"vat","text":"Hồi 3 máu, một lần mỗi trận","fx":{"heal":3}}
+  ],
+  "found": [
+    {"id":"manh_kinh","name":"Mảnh kính sắc","type":"don","rarity":"thuong","prop":"sang","text":"Gây 7","fx":{"dmg":7},"mem":"Ô cửa sổ lớp học, nắng chiều vỡ thành trăm mảnh."},
+    {"id":"duoc_tan","name":"Đuốc tàn","type":"don","rarity":"thuong","prop":"sang","text":"Gây 6, thêm 3 nếu địch đang ẩn mình","fx":{"dmg":6,"bonusHidden":3},"mem":"Ai đó từng giơ cao ngọn lửa này để tìm người thân."},
+    {"id":"gai_leo","name":"Gai leo","type":"don","rarity":"thuong","prop":"re","text":"Gây 5, giảm 2 sát thương của đòn địch sắp đánh","fx":{"dmg":5,"reduce":2},"mem":"Hàng rào hoa hồng trước một ngôi nhà không còn ai."},
+    {"id":"mong_meo","name":"Móng mèo đêm","type":"don","rarity":"thuong","prop":"bong","text":"Gây 4 hai lần","fx":{"dmg":4,"hits":2},"mem":"Con mèo đen vẫn chờ trên mái tôn mỗi tối."},
+    {"id":"dinh_ray","name":"Đinh ray gỉ","type":"don","rarity":"thuong","prop":"bong","text":"Gây 9, tự mất 1 máu","fx":{"dmg":9,"selfDmg":1},"mem":"Chuyến tàu cuối cùng không bao giờ tới ga."},
+    {"id":"hoi_lanh","name":"Hơi lạnh","type":"don","rarity":"thuong","prop":"suong","text":"Gây 6, lượt này không làm giảm độ ổn định","fx":{"dmg":6,"noStab":true},"mem":"Sáng mùa đông, hơi thở hai người hòa vào nhau."},
+    {"id":"nanh_thu","name":"Nanh thú bóng","type":"don","rarity":"hiem","prop":"bong","text":"Gây 11","fx":{"dmg":11},"mem":"Thứ gì đó từng gầm gừ dưới gầm giường một đứa trẻ."},
+    {"id":"re_xuyen","name":"Rễ xuyên đá","type":"don","rarity":"hiem","prop":"re","text":"Gây 9, bỏ qua trạng thái ẩn mình","fx":{"dmg":9,"ignoreHidden":true},"mem":"Cây đa đầu ngõ nứt toác cả con đường để sống."},
+    {"id":"tia_den","name":"Tia đèn biển","type":"don","rarity":"hiem","prop":"sang","text":"Gây 8, thấy trước hai lượt tới của địch","fx":{"dmg":8,"foresee":2},"mem":"Người gác đèn đếm từng con tàu trở về."},
+    {"id":"luoi_suong","name":"Lưỡi sương","type":"don","rarity":"hiem","prop":"suong","text":"Gây 6, thêm 6 nếu chưa mất máu trong trận này","fx":{"dmg":6,"bonusUndamaged":6},"mem":"Mép lá lúa lúc năm giờ sáng, sắc như lời hứa."},
+    {"id":"tim_rung","name":"Trái tim rừng","type":"don","rarity":"cuchiem","prop":"re","text":"Gây 20, hồi 10 máu","fx":{"dmg":20,"heal":10},"mem":"Khu rừng nhớ tên từng người đã trồng nó."},
+    {"id":"nhat_thuc","name":"Nhật thực","type":"don","rarity":"cuchiem","prop":"bong","text":"Gây 16, địch mất hành động lượt này","fx":{"dmg":16,"stun":true},"mem":"Cả thành phố ngước lên, và quên mất mình đang sợ."},
+
+    {"id":"day_leo","name":"Dây leo quấn","type":"the","rarity":"thuong","prop":"re","text":"Giảm 5 sát thương của đòn địch sắp đánh, gây 2","fx":{"reduce":5,"dmg":2},"mem":"Giàn mướp ông ngoại dựng sau bếp."},
+    {"id":"cua_sat","name":"Mảnh cửa sắt","type":"the","rarity":"thuong","prop":"bong","text":"Chặn 9","fx":{"block":9},"mem":"Cánh cổng kéo của tiệm tạp hóa đầu hẻm."},
+    {"id":"man_suong","name":"Màn sương","type":"the","rarity":"thuong","prop":"suong","text":"Chặn 6, lượt này không làm giảm độ ổn định","fx":{"block":6,"noStab":true},"mem":"Sương sớm phủ hồ, không ai thấy ai khóc."},
+    {"id":"guong_vo","name":"Gương vỡ","type":"the","rarity":"thuong","prop":"sang","text":"Chặn 4, gây 4","fx":{"block":4,"dmg":4},"mem":"Gương trong phòng tắm, soi một khuôn mặt đã khác."},
+    {"id":"buoc_lui","name":"Bước lùi","type":"the","rarity":"thuong","prop":"suong","text":"Chặn 3, một thẻ cơ bản hết nghỉ ngay","fx":{"block":3,"unrest":true},"mem":"Bước chân lùi lại trước một cuộc cãi nhau."},
+    {"id":"phan_hoa","name":"Phấn hoa ngủ","type":"the","rarity":"hiem","prop":"suong","text":"Địch mất hành động lượt này","fx":{"stun":true},"mem":"Mùa hoa sữa, cả con phố buồn ngủ."},
+    {"id":"vong_re","name":"Vòng rễ","type":"the","rarity":"hiem","prop":"re","text":"Chặn 12","fx":{"block":12},"mem":"Vòng tay của bà, chặt và ấm."},
+    {"id":"bong_toi","name":"Bóng của tôi","type":"the","rarity":"hiem","prop":"bong","text":"Đòn kế tiếp đánh hai lần","fx":{"doubleNext":true},"mem":"Cái bóng biết đi trước mình nửa bước."},
+    {"id":"khoanh_khac","name":"Khoảnh khắc ngừng","type":"the","rarity":"cuchiem","prop":"sang","text":"Lượt này có thêm 2 nhịp","fx":{"beats":2},"mem":"Giây phút trước khi ai đó nói lời từ biệt."},
+
+    {"id":"an_reu","name":"Ấn rêu","type":"an","rarity":"thuong","prop":"re","text":"Cuối mỗi lượt hồi 1 máu","fx":{"passive":{"endHeal":1}},"mem":"Rêu mọc trên bậc thềm chẳng ai bước qua."},
+    {"id":"an_dom","name":"Ấn đom đóm","type":"an","rarity":"thuong","prop":"sang","text":"Đòn đầu tiên mỗi lượt gây thêm 2","fx":{"passive":{"firstBonus":2}},"mem":"Hũ đom đóm đặt cạnh gối một đêm mất điện."},
+    {"id":"an_trang","name":"Ấn trăng khuyết","type":"an","rarity":"hiem","prop":"suong","text":"Mỗi lá Thế chặn thêm 3","fx":{"passive":{"blockBonus":3}},"mem":"Trăng khuyết soi một mái nhà thiếu một người."},
+    {"id":"an_bong_doi","name":"Ấn bóng đôi","type":"an","rarity":"hiem","prop":"bong","text":"Mỗi lần đánh trúng điểm yếu gây thêm 4","fx":{"passive":{"weakBonus":4}},"mem":"Hai cái bóng trên tường, một cái không phải của ai."},
+    {"id":"an_vong_nam","name":"Ấn vòng năm","type":"an","rarity":"hiem","prop":"re","text":"Mỗi lượt, một thẻ cơ bản không cần nghỉ","fx":{"passive":{"freeBasic":true}},"mem":"Vòng gỗ thứ bốn mươi, năm nạn hạn hán."},
+    {"id":"an_mat_troi","name":"Ấn mặt trời cũ","type":"an","rarity":"cuchiem","prop":"sang","text":"Mọi Đòn đều được tính là trúng điểm yếu","fx":{"passive":{"allWeak":true}},"mem":"Mặt trời của một mùa hè không ai còn nhớ."},
+
+    {"id":"reu_chua","name":"Rêu chữa lành","type":"vat","rarity":"thuong","prop":"re","text":"Hồi 5 máu, dùng được cả ngoài trận","fx":{"heal":5},"outside":true,"mem":"Bà dặn: vết xước thì đắp lá, đừng khóc."},
+    {"id":"keo","name":"Kẹo tuổi thơ","type":"vat","rarity":"thuong","prop":"sang","text":"Hồi 3 máu, tăng 3 độ ổn định","fx":{"heal":3,"stab":3},"outside":true,"mem":"Viên kẹo gừng giấu trong túi áo mẹ."},
+    {"id":"lo_muc","name":"Lọ mực đêm","type":"vat","rarity":"thuong","prop":"bong","text":"Đòn kế tiếp có thêm tính chất Bóng và gây thêm 2","fx":{"ink":2},"mem":"Bức thư viết dở, mực loang vì nước mắt."},
+    {"id":"chuong_gio","name":"Chuông gió","type":"vat","rarity":"thuong","prop":"suong","text":"Tăng 6 độ ổn định","fx":{"stab":6},"outside":true,"mem":"Tiếng chuông gió báo ai đó vừa về nhà."},
+    {"id":"loi_warp","name":"Lõi warp nứt","type":"vat","rarity":"hiem","prop":"suong","text":"Ngoài trận: dịch chuyển đến một khu còn mở","fx":{"teleport":true},"outside":true,"onlyOutside":true,"mem":"Mảnh vỡ của một cánh cổng đã từng dẫn về nhà."},
+    {"id":"phao_hieu","name":"Pháo hiệu khẩn cấp","type":"vat","rarity":"hiem","prop":null,"text":"Rời thành phố ngay, chỉ mang về 1 lá khác","fx":{"flare":true},"outside":true,"mem":"Ánh đỏ trên trời, nghĩa là: tôi vẫn còn ở đây."},
+    {"id":"the_trong","name":"Thẻ trống","type":"vat","rarity":"dacbiet","prop":null,"text":"Phong ấn sinh vật đã yếu thành thẻ","fx":{"blank":true},"mem":"Một trang chưa ai viết lên."},
+
+    {"id":"luoi_kinh","name":"Lưỡi kính","type":"trang","slot":"vukhi","rarity":"thuong","prop":"sang","text":"Chém mang tính chất Ánh sáng","fx":{"equip":{"chemProp":"sang"}},"mem":"Con dao rọc giấy của thợ làm khung tranh."},
+    {"id":"gang_re","name":"Găng rễ","type":"trang","slot":"vukhi","rarity":"hiem","prop":"re","text":"Phản đòn gây 5 thay vì 2 và mang tính chất Rễ","fx":{"equip":{"phanDmg":5,"phanProp":"re"}},"mem":"Đôi găng làm vườn còn dính đất."},
+    {"id":"ao_reu","name":"Áo rêu","type":"trang","slot":"giap","rarity":"thuong","prop":"re","text":"Đỡ còn hồi 1 máu","fx":{"equip":{"doHeal":1}},"mem":"Chiếc áo len cũ, xanh màu rêu ẩm."},
+    {"id":"ao_bong","name":"Áo choàng bóng","type":"trang","slot":"giap","rarity":"hiem","prop":"bong","text":"Đòn đầu tiên trúng bạn mỗi trận không gây sát thương","fx":{"equip":{"firstHitZero":true}},"mem":"Tấm áo mưa mẹ trùm lên con giữa cơn giông."},
+    {"id":"giay_suong","name":"Giày sương","type":"trang","slot":"giay","rarity":"thuong","prop":"suong","text":"Nán lại một khu chỉ trừ 3 độ ổn định","fx":{"equip":{"lingerCap":3}},"mem":"Đôi dép nhựa đi lúc trời còn tối."},
+    {"id":"giay_ray","name":"Giày đường ray","type":"trang","slot":"giay","rarity":"hiem","prop":"bong","text":"Thấy trước lối nào dẫn tới thẻ hiếm","fx":{"equip":{"seeRare":true}},"mem":"Giày của người soát vé, mòn gót bên trái."}
+  ],
+  "sealed": [
+    {"id":"phong_cho","name":"Chó rễ cây (phong ấn)","type":"don","rarity":"hiem","prop":"re","text":"Gây 8, hồi 2 máu","fx":{"dmg":8,"heal":2},"sealed":true,"mem":"Nó chỉ muốn giữ khu vườn của chủ cũ."},
+    {"id":"phong_buom","name":"Bầy bướm báo tử (phong ấn)","type":"an","rarity":"hiem","prop":"suong","text":"Cuối mỗi lượt gây 3","fx":{"passive":{"endDmg":3}},"sealed":true,"mem":"Chúng bay quanh những ai sắp phải chia xa."},
+    {"id":"phong_gac","name":"Người gác rỗng (phong ấn)","type":"the","rarity":"hiem","prop":"bong","text":"Chặn 9, gây 5","fx":{"block":9,"dmg":5},"sealed":true,"mem":"Bộ giáp vẫn đứng gác khi người bên trong đã đi."},
+    {"id":"phong_tre","name":"Đứa trẻ sương (phong ấn)","type":"the","rarity":"hiem","prop":"suong","text":"Tránh hoàn toàn đòn địch sắp đánh","fx":{"evade":true},"sealed":true,"mem":"Đứa trẻ chơi trốn tìm, và không ai đi tìm nó."}
+  ],
+  "quest": [
+    {"id":"ho_so","name":"Hồ sơ nhà kính","type":"nhiemvu","rarity":"dacbiet","prop":null,"text":"Vật phẩm nhiệm vụ. Không dùng, không đốt, không ghép.","fx":{},"mem":"Tập giấy ố vàng ghi tên những loài cây đã mất."}
+  ]
+}

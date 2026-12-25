@@ -1,0 +1,5 @@
+[
+  {"id":"re_thu_vien","from":{"zone":"thu_vien","stop":1},"to":{"zone":"nha_kinh","stop":1},"label":"Lối rễ dưới sàn thư viện","cond":{"maxStability":69}},
+  {"id":"ham_bao_tri","from":{"zone":"nha_o","stop":1},"to":{"zone":"ga_tau","stop":1},"label":"Đường hầm bảo trì","cond":{"hasCard":"giay_ray"}},
+  {"id":"loi_mon_cho","from":{"zone":"cho_cu","stop":2},"to":{"zone":"nha_kinh","stop":2},"label":"Lối mòn sau hàng cá khô","cond":{"quest":"thu_hoi","notCarrying":"ho_so"},"quest":true}
+]
