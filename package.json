@@ -6,12 +6,14 @@
     "build": "rm -rf docs && mkdir -p docs && cp public/index.html docs/ && touch docs/.nojekyll && esbuild src/ui/app.ts --bundle --minify --target=es2019 --outdir=docs --entry-names=app",
     "typecheck": "tsc -p .",
     "sim": "esbuild scripts/sim.ts --bundle --platform=node --outfile=.sim/sim.js --log-level=warning && node .sim/sim.js",
-    "dev": "npm run build && npx esbuild --servedir=docs --serve=8080"
+    "dev": "npm run build && npx esbuild --servedir=docs --serve=8080",
+    "test": "esbuild scripts/sample.ts --bundle --platform=node --outfile=.sim/sample.js --log-level=warning && node .sim/sample.js && npm run sim -- 300 smart 1"
   },
   "license": "UNLICENSED",
   "devDependencies": {
     "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
+    "jsdom": "^24.1.3",
     "typescript": "^7.1.2"
   },
   "private": true
