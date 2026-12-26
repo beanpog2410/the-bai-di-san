@@ -7,6 +7,9 @@ fs.writeFileSync('docs/v1/index.html', src.replace('app.css', `app.css?v=${h}`).
 fs.cpSync('game', 'docs', { recursive: true });
 const g = crypto.createHash('sha1').update(fs.readFileSync('game/core.js')).update(fs.readFileSync('game/ui.js')).digest('hex').slice(0, 8);
 let page = fs.readFileSync('game/index.html', 'utf8').replace('src="core.js"', `src="core.js?v=${g}"`).replace('src="ui.js"', `src="ui.js?v=${g}"`);
+// Tranh thẻ là một tấm lưới: ảnh cũ trong bộ nhớ đệm đi với lưới mới sẽ hiện sai tranh, nên cũng cần mã băm.
+const t = crypto.createHash('sha1').update(fs.readFileSync('game/img/the.jpg')).digest('hex').slice(0, 8);
+page = page.replace('the.jpg', `the.jpg?v=${t}`);
 fs.writeFileSync('docs/index.html', page);
 fs.writeFileSync('index.html', page.replace('<head>', '<head><base href="docs/">'));
 console.log('v1 v=' + h + ' · trang chính v=' + g);
